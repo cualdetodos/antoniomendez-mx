@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antonio Méndez</title>
+<meta name="claude:search" content="Personal homepage for Antonio Méndez, a multidisciplinary marketing and growth leader across FMCG, technology and hospitality. A bilingual (Spanish/English) one-page site in the 'name as a monument' direction: a huge Archivo wordmark fills the first screen over a bone background with a pine-green accent, followed by a side-facts paragraph, expertise and projects (dashboard, quiniel.app, SBS, digital business card) as plain record lists, and a sober contact close. Works as a digital business card, mini-CV and soft consulting landing.">
+<meta name="description" content="Antonio Méndez — marketing y growth multidisciplinario: FMCG, tech y hotelería.">
+<meta property="og:title" content="Antonio Méndez">
+<meta property="og:description" content="Marketing y growth multidisciplinario: FMCG, tech y hotelería.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://antoniomendez.mx">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Archivo:ital,wdth,wght@0,62,400;0,62,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f3ef; --ink:#17160f; --muted:#6d6a5e; --line:#e0ddd2; --surface:#ecebe4;
+    --accent:#c7261d; /* rojo intenso */
+    --maxw:1180px; --mx:clamp(20px,4vw,40px);
+    --step-small:clamp(13px,.8rem + .1vw,14px);
+    --step-body:clamp(17px,1rem + .25vw,19px);
+    --step-lead:clamp(20px,1.1rem + .9vw,30px);
+    --step-head:clamp(28px,1.4rem + 2.4vw,42px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;color-scheme:light}
+  body{background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:var(--step-body);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  html[lang="es"] [data-en]{display:none!important}
+  html[lang="en"] [data-es]{display:none!important}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--mx)}
+  .mono-name{font-weight:800;font-stretch:62%;text-transform:uppercase;letter-spacing:-.02em;line-height:.82}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:40;mix-blend-mode:normal}
+  .nav-in{display:flex;justify-content:flex-end;align-items:center;gap:22px;padding:18px var(--mx)}
+  .nav-links{display:flex;gap:22px}
+  .nav-links a{font-size:var(--step-small);color:var(--ink);opacity:.72;transition:opacity .2s}
+  .nav-links a:hover{opacity:1}
+  .nav-links a.act{color:var(--accent);opacity:1;font-weight:500}
+  @media(max-width:640px){.nav-links a:not(.act){display:none}}
+  .lang{display:inline-flex;gap:2px;font-size:var(--step-small);align-items:center}
+  .lang button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-family:inherit;padding:2px 4px;font-size:var(--step-small)}
+  .lang button.on{color:var(--ink);font-weight:600}
+  .lang i{color:var(--line)}
+
+  /* HERO */
+  header.hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding-top:64px}
+  .hero-top{padding:clamp(24px,6vh,70px) var(--mx) 0}
+  .hero-top p{max-width:34ch;font-size:var(--step-lead);line-height:1.25;color:var(--ink)}
+  .hero-mono{align-self:end;padding:0 var(--mx) clamp(18px,4vh,46px)}
+  .hero-mono h1{font-size:clamp(68px,20vw,260px)}
+  .hero-mono h1 .p{color:var(--accent)}
+  .scrollcue{padding:0 var(--mx) 16px;font-size:var(--step-small);color:var(--muted)}
+
+  /* SECTION base */
+  section{padding:clamp(60px,9vw,120px) 0}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ABOUT: side facts + wide paragraph */
+  .about-row{display:grid;grid-template-columns:38% 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+  .portrait{width:100%;aspect-ratio:1194/1317;object-fit:cover;display:block;background:var(--surface)}
+  .about-text{display:flex;flex-direction:column;gap:clamp(24px,3.4vw,38px)}
+  @media(max-width:720px){.about-row{grid-template-columns:1fr;gap:30px}.portrait{max-width:300px}}
+  .facts{display:flex;flex-direction:column;gap:18px}
+  .fact .k{font-size:var(--step-small);color:var(--muted)}
+  .fact .v{font-size:var(--step-small);color:var(--ink);font-weight:500;margin-top:2px}
+  .about-lead{font-size:var(--step-lead);line-height:1.35;max-width:38ch}
+  .about-lead strong{font-weight:600}
+
+  /* RECORD LISTS (expertise / work) */
+  .sec-h{font-size:var(--step-head);font-weight:800;font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em;line-height:1;margin-bottom:34px}
+  .rec{display:grid;grid-template-columns:34% 1fr;gap:clamp(20px,4vw,50px)}
+  @media(max-width:720px){.rec{grid-template-columns:1fr;gap:20px}}
+  .rec-label{font-size:var(--step-small);color:var(--muted)}
+  .rec-list{display:flex;flex-direction:column}
+  .rec-list{gap:2px}
+  .rec-list .row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 20px;background:var(--surface)}
+  .rec-list .row:nth-child(odd){background:transparent}
+  .rec-list .row .t{font-size:var(--step-lead);line-height:1.1}
+  .rec-list .row .d{font-size:var(--step-small);color:var(--muted);text-align:right;max-width:30ch}
+  a.row .t{transition:color .2s}
+  a.row:hover .t{color:var(--accent)}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:34% 1fr;gap:clamp(20px,4vw,50px);align-items:start}
+  @media(max-width:720px){.contact-grid{grid-template-columns:1fr;gap:24px}}
+  .contact-lead{font-size:var(--step-lead);line-height:1.3;max-width:26ch}
+  .clist{display:flex;flex-direction:column;gap:14px;margin-top:4px}
+  .clist a{display:inline-flex;align-items:baseline;gap:10px;max-width:100%;font-size:var(--step-lead);border-bottom:2px solid transparent;transition:border-color .2s;overflow-wrap:anywhere}
+  .clist a:hover{border-color:var(--accent)}
+  .clist a .k{font-size:var(--step-small);color:var(--muted);min-width:92px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:var(--step-body);font-weight:500;padding:12px 22px;background:var(--accent);color:#fff;transition:transform .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .cv{margin-top:26px}
+
+  /* FOOTER monument inverted */
+  footer{background:var(--ink);color:var(--bg);padding:clamp(40px,7vw,80px) 0 34px}
+  footer .fmono{font-size:clamp(52px,16vw,220px);line-height:.82}
+  footer .fmono .p{color:var(--accent)}
+  footer .fbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;font-size:var(--step-small);opacity:.7}
+  footer a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4)}
+
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="nav-links">
+      <a href="#about" data-es>Perfil</a><a href="#about" data-en>About</a>
+      <a href="#career" data-es>Trayectoria</a><a href="#career" data-en>Career</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#work" data-es>Proyectos</a><a href="#work" data-en>Work</a>
+      <a href="#contact" class="act" data-es>Contacto</a><a href="#contact" class="act" data-en>Contact</a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button id="es" class="on" onclick="setLang('es')">ES</button><i>/</i><button id="en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-top">
+    <p>
+      <span data-es>Dirección de marketing y ventas. Estrategia y transformación en consumo masivo, digital y hotelería.</span>
+      <span data-en>Marketing &amp; sales leadership. Strategy and transformation across consumer goods, digital and hospitality.</span>
+    </p>
+  </div>
+  <div></div>
+  <div class="hero-mono">
+    <h1 class="mono-name" id="mono">Antonio<br>Méndez<span class="p">.</span></h1>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about-row reveal">
+    <img class="portrait" src="antonio.jpg" alt="Retrato de Antonio Méndez" width="1194" height="1317" loading="lazy">
+    <div class="about-text">
+    <div class="facts">
+      <div class="fact"><div class="k"><span data-es>Con base en</span><span data-en>Based in</span></div><div class="v">Ciudad de México</div></div>
+      <div class="fact"><div class="k"><span data-es>Trayectoria</span><span data-en>Track record</span></div><div class="v">18+ <span data-es>años</span><span data-en>years</span> · CMO / CCO</div></div>
+      <div class="fact"><div class="k"><span data-es>Industrias</span><span data-en>Industries</span></div><div class="v"><span data-es>Consumo masivo · Digital · EdTech · Hotelería</span><span data-en>Consumer goods · Digital · EdTech · Hospitality</span></div></div>
+      <div class="fact"><div class="k"><span data-es>Enfoque</span><span data-en>Focus</span></div><div class="v"><span data-es>Marca, go-to-market, P&amp;L y transformación</span><span data-en>Brand, go-to-market, P&amp;L &amp; transformation</span></div></div>
+    </div>
+    <p class="about-lead">
+      <span data-es>Ejecutivo de marketing y comercial (CMO/CCO) con 18+ años construyendo marcas y crecimiento rentable. Base sólida en consumo masivo (Mondelēz y Ferrero: marca, category y go-to-market) extendida a digital, EdTech y hotelería, con P&amp;L completo, lanzamientos de $80MM+ y transformación comercial.</span>
+      <span data-en>Marketing and commercial executive (CMO/CCO) with 18+ years building brands and profitable growth. A solid consumer-goods foundation (Mondelēz and Ferrero: brand, category and go-to-market) extended into digital, EdTech and hospitality, with full P&amp;L, $80MM+ launches and commercial transformation.</span>
+    </p>
+    </div>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap reveal">
+    <h2 class="sec-h"><span data-es>Trayectoria</span><span data-en>Career</span></h2>
+    <div class="rec">
+      <div class="rec-label"><span data-es>Dónde he operado</span><span data-en>Where I've operated</span></div>
+      <div class="rec-list">
+        <div class="row"><div class="t">Arriva Hospitality Group</div><div class="d"><span data-es>CCO / CMO · Marketing y ventas · 2023–hoy · Hotelería</span><span data-en>CCO / CMO · Marketing &amp; sales · 2023–now · Hospitality</span></div></div>
+        <div class="row"><div class="t">BYJU'S</div><div class="d"><span data-es>Director regional de marketing · 2021–2022 · EdTech</span><span data-en>Regional marketing director · 2021–2022 · EdTech</span></div></div>
+        <div class="row"><div class="t">Ferrero</div><div class="d"><span data-es>Category &amp; Business Director · 2015–2021 · Consumo masivo</span><span data-en>Category &amp; Business Director · 2015–2021 · Consumer goods</span></div></div>
+        <div class="row"><div class="t">Mondelēz International</div><div class="d"><span data-es>Brand Manager: Oreo, Clorets, Trident · 2008–2015 · Consumo masivo</span><span data-en>Brand Manager: Oreo, Clorets, Trident · 2008–2015 · Consumer goods</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="wrap reveal">
+    <h2 class="sec-h">Expertise</h2>
+    <div class="rec">
+      <div class="rec-label"><span data-es>Dónde genero valor</span><span data-en>Where I create value</span></div>
+      <div class="rec-list">
+        <div class="row"><div class="t"><span data-es>Marca &amp; category</span><span data-en>Brand &amp; category</span></div><div class="d"><span data-es>Brand-building, category y trade para marcas líderes.</span><span data-en>Brand-building, category and trade for leading brands.</span></div></div>
+        <div class="row"><div class="t"><span data-es>Go-to-market &amp; ventas</span><span data-en>Go-to-market &amp; sales</span></div><div class="d"><span data-es>Route-to-market, key accounts, pricing y trade.</span><span data-en>Route-to-market, key accounts, pricing and trade.</span></div></div>
+        <div class="row"><div class="t"><span data-es>Transformación comercial</span><span data-en>Commercial transformation</span></div><div class="d"><span data-es>Gobernanza, IBP/S&amp;OP, forecasting y P&amp;L.</span><span data-en>Governance, IBP/S&amp;OP, forecasting and P&amp;L.</span></div></div>
+        <div class="row"><div class="t"><span data-es>Growth &amp; performance</span><span data-en>Growth &amp; performance</span></div><div class="d"><span data-es>Adquisición, CRM, e-commerce y ROAS.</span><span data-en>Acquisition, CRM, e-commerce and ROAS.</span></div></div>
+        <div class="row"><div class="t"><span data-es>Data &amp; BI</span><span data-en>Data &amp; BI</span></div><div class="d"><span data-es>Dashboards y decisiones con datos.</span><span data-en>Dashboards and data-driven decisions.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap reveal">
+    <h2 class="sec-h"><span data-es>Proyectos</span><span data-en>Work</span></h2>
+    <div class="rec">
+      <div class="rec-label"><span data-es>Selección</span><span data-en>Selected</span></div>
+      <div class="rec-list">
+        <div class="row"><div class="t"><span data-es>Dashboard de marketing (BI)</span><span data-en>Marketing dashboard (BI)</span></div><div class="d"><span data-es>Tablero en tiempo real para revenue y canales.</span><span data-en>Real-time board for revenue and channels.</span></div></div>
+        <a class="row" href="https://quiniel.app" target="_blank" rel="noopener"><div class="t">quiniel.app ↗</div><div class="d"><span data-es>Producto digital propio, de idea a producción.</span><span data-en>My own product, from idea to production.</span></div></a>
+        <div class="row"><div class="t">SBS</div><div class="d"><span data-es>Prospección y generación de demanda B2B.</span><span data-en>B2B prospecting and demand generation.</span></div></div>
+        <div class="row"><div class="t"><span data-es>Business card digital</span><span data-en>Digital business card</span></div><div class="d"><span data-es>Tarjeta de presentación digital de contacto rápido.</span><span data-en>Digital business card for quick contact.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid reveal">
+    <h2 class="contact-lead"><span data-es>¿Hablamos?</span><span data-en>Let's talk.</span></h2>
+    <div>
+      <div class="clist">
+        <a href="mailto:joseantoniomendezyanez@gmail.com"><span class="k">Email</span>joseantoniomendezyanez@gmail.com</a>
+        <a href="https://www.linkedin.com/in/jantoniomendezy" target="_blank" rel="noopener"><span class="k">LinkedIn</span>/jantoniomendezy</a>
+        <a href="https://wa.me/522221142185" target="_blank" rel="noopener"><span class="k">WhatsApp</span><span data-es>Mensaje directo</span><span data-en>Direct message</span></a>
+      </div>
+      <div class="cv"><a class="btn" href="cv.pdf" target="_blank" rel="noopener"><span data-es>Ver / descargar CV</span><span data-en>View / download CV</span></a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fmono mono-name">Antonio Méndez<span class="p">.</span></div>
+    <div class="fbar">
+      <span>© <span id="yr"></span> Antonio Méndez</span>
+      <span>antoniomendez.mx</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function setLang(l){
+    document.documentElement.lang=l;
+    document.getElementById('es').classList.toggle('on',l==='es');
+    document.getElementById('en').classList.toggle('on',l==='en');
+    try{localStorage.setItem('am_lang',l)}catch(e){}
+  }
+  (function(){
+    var s;try{s=localStorage.getItem('am_lang')}catch(e){}
+    if(s)setLang(s);
+    document.getElementById('yr').textContent=new Date().getFullYear();
+    // reveal on scroll
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+    // scaling wordmark
+    var mono=document.getElementById('mono');
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      addEventListener('scroll',function(){
+        var y=Math.min(scrollY/innerHeight,1);
+        mono.style.transform='scale('+(1-y*0.06)+')';
+        mono.style.transformOrigin='left bottom';
+      },{passive:true});
+    }
+  })();
+</script>
+</body>
+</html>
